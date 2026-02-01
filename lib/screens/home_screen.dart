@@ -29,10 +29,10 @@ class _HomeScreenState extends State<HomeScreen> {
     });
 
     try {
-      // 1. Find User
+      // 1. Find User from Active Directory
       final user = await _emailService.findUserByEmail(email);
       if (user == null) {
-        throw Exception("User not found in CSV.");
+        throw Exception("User not found in Active Directory.");
       }
 
       // 2. Generate Pass
@@ -47,7 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
       });
     } catch (e) {
       setState(() {
-        _message = "Error: $e";
+        _message = "$e";
         _isError = true;
       });
     } finally {

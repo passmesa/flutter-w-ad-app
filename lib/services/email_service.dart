@@ -1,52 +1,18 @@
 import 'dart:io';
-import 'dart:convert';
-import 'package:csv/csv.dart';
 import 'package:mailer/mailer.dart';
 import 'package:mailer/smtp_server.dart';
 import 'package:local_app/models/user_data.dart';
 import 'package:local_app/services/config_service.dart';
+import 'package:local_app/services/ldap_service.dart';
 
 class EmailService {
   final ConfigService _config = ConfigService();
+  final LdapService _ldapService = LdapService();
 
-  // Find user in the CSV file
+  // Find user by email from Active Directory
   Future<UserData?> findUserByEmail(String email) async {
-    final csvPath = await _config.getSetting(ConfigService.keyCsvPath);
-    if (csvPath == null) throw Exception("CSV path not set.");
-
-    final input = File(csvPath).openRead();
-    final fields = await input
-        .transform(utf8.decoder)
-        .transform(const CsvToListConverter(shouldParseNumbers: false))
-        .toList();
-
-    // Assuming row 0 is header
-    final headers = fields[0]
-        .map((e) => e.toString().toLowerCase().trim())
-        .toList();
-    final emailIndex = headers.indexOf('email');
-
-    if (emailIndex == -1) throw Exception("CSV must have an 'email' column.");
-
-    final normalizedSearchEmail = email.trim().toLowerCase();
-    print(normalizedSearchEmail);
-    for (var i = 1; i < fields.length; i++) {
-      final row = fields[i];
-      if (row.length > emailIndex) {
-        final rowEmail = row[emailIndex].toString().trim().toLowerCase();
-        if (rowEmail == normalizedSearchEmail) {
-          // Found match, map it
-          Map<String, dynamic> userMap = {};
-          for (var j = 0; j < headers.length; j++) {
-            if (j < row.length) {
-              userMap[headers[j]] = row[j].toString();
-            }
-          }
-          return UserData.fromMap(userMap);
-        }
-      }
-    }
-    return null;
+    // Fetch user exclusively from Active Directory
+    return await _ldapService.findUserByEmail(email);
   }
 
   Future<void> sendPassEmail(UserData user, File passFile) async {

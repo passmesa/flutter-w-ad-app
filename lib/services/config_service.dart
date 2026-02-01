@@ -1,7 +1,16 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ConfigService {
-  static const String keyCsvPath = 'csv_path';
+  // LDAP / Active Directory Settings
+  static const String keyAdServer = 'ad_server';
+  static const String keyAdPort = 'ad_port';
+  static const String keyAdBaseDn = 'ad_base_dn';
+  static const String keyAdBindUser = 'ad_bind_user';
+  static const String keyAdBindPassword = 'ad_bind_password';
+
+  // Email attribute to search for users (default: mail)
+  static const String keyAdEmailAttribute = 'ad_email_attribute';
+
   static const String keySmtpHost = 'smtp_host';
   static const String keySmtpPort = 'smtp_port';
   static const String keySmtpUser = 'smtp_user';

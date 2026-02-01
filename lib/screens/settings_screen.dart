@@ -89,15 +89,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
         padding: const EdgeInsets.all(16),
         children: [
           const Text(
-            "Files",
+            "Active Directory Settings",
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
           ),
           const SizedBox(height: 10),
           _buildField(
-            ConfigService.keyCsvPath,
-            "Path to users.csv",
-            isFile: true,
+            ConfigService.keyAdServer,
+            "AD Server IP (e.g., 192.168.1.1)",
           ),
+          _buildField(ConfigService.keyAdPort, "AD Port (default: 389)"),
+          _buildField(
+            ConfigService.keyAdBaseDn,
+            "Base DN (e.g., cn=Users,dc=host,dc=ad,dc=net)",
+          ),
+          _buildField(
+            ConfigService.keyAdBindUser,
+            "Bind User (e.g., user@domain.com)",
+          ),
+          _buildField(ConfigService.keyAdBindPassword, "Bind Password"),
+          _buildField(
+            ConfigService.keyAdEmailAttribute,
+            "Email Attribute (default: mail)",
+          ),
+
+          const SizedBox(height: 20),
+          const Text(
+            "Files",
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+          ),
+          const SizedBox(height: 10),
           _buildField(
             ConfigService.keyCertPath,
             "Signer Cert (.pem)",
