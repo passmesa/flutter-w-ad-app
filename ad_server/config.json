@@ -1,0 +1,23 @@
+{
+  "ad_server": "",
+  "ad_port": "389",
+  "ad_base_dn": "cn=Users,dc=example,dc=com",
+  "ad_bind_user": "",
+  "ad_bind_password": "",
+  "ad_email_attribute": "mail",
+  "smtp_host": "smtp.gmail.com",
+  "smtp_port": "587",
+  "smtp_user": "",
+  "smtp_pass": "",
+  "cert_path": "certificates/signerCert.pem",
+  "key_path": "certificates/signerKey.pem",
+  "pass_type_id": "",
+  "team_id": "",
+  "org_name": "Your Organization",
+  "bg_color": "rgb(25, 25, 112)",
+  "fg_color": "rgb(255, 255, 255)",
+  "label_color": "rgb(200, 200, 200)",
+  "icon_path": "",
+  "admin_username": "admin",
+  "admin_password": "changeme123"
+}

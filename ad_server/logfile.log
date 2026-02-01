@@ -1,0 +1,6 @@
+Creating default configuration file: config.json
+✅ Configuration file created. Please edit config.json with your settings.
+🚀 Server running on http://0.0.0.0:8080
+📧 Visit http://localhost:8080 to generate your digital pass
+⚙️  Admin panel: http://localhost:8080/admin
+2026-02-01T20:51:20.173121  0:00:00.000522 GET     [200] /admin
